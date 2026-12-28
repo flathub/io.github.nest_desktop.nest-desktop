@@ -24,7 +24,16 @@ finish-args:
   # To ensure proper mouse cursor scaling on HiDPI displays under Wayland
   - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
 modules:
-  - name: libgsl
+  - name: boost
+    buildsystem: simple
+    build-commands:
+      - ./bootstrap.sh
+      - ./b2 install --prefix=/app/boost
+    sources:
+    - type: archive
+      url: https://archives.boost.io/release/1.93.0/source/boost_1_93_0.tar.gz
+      sha256: 63439228b95bae035ca1c61c3e30fce9d85ffd1adb3ccb759ef99f017b9aa9c2
+  - name: gsl
     buildsystem: autotools
     sources:
     - type: archive
@@ -36,21 +45,21 @@ modules:
     buildsystem: simple
     build-commands:
       - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}"
-        --prefix=${FLATPAK_DEST} "nest-simulator" --no-build-isolation --no-deps
+        --prefix=${FLATPAK_DEST} nest-simulator --no-build-isolation --no-deps
     sources:
       - type: file
-        url: https://files.pythonhosted.org/packages/0c/f0/32302457ea87020dd295cbf8049f41ec21ba4ffafbe354d6683974434049/nest_simulator-3.10.0.tar.gz
-        sha256: 8fbd7df4a3e941784d4b1d5825ded234bdc915238faac0982c62e4cb80134d52
+        url: https://files.pythonhosted.org/packages/7f/9d/f9a3ba28bd2ab396e8d8922abbd12c5087ff9f4cb4fa3b2c648f7c8e2014/nest_simulator-3.11.0.tar.gz
+        sha256: c88c74fbabcc6c757264d96c86b7778f0fd5738e29aeb9e1625394ec73b8da74
   - modules/python3-requirements_nest-server.yaml
   - name: python3-nest-server
     buildsystem: simple
     build-commands:
       - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}"
-        --prefix=${FLATPAK_DEST} "nest-server==3.0.0b9" --no-build-isolation --no-deps
+        --prefix=${FLATPAK_DEST} nest-server --no-build-isolation --no-deps
     sources:
       - type: file
-        url: https://files.pythonhosted.org/packages/d2/5b/0ce7d0953dd0177f2dd0d82cd3bd8229fe3dcffe87ed7e6f7e181d4494f8/nest_server-3.0.0b9-py3-none-any.whl
-        sha256: d21644d449fe6aeb1772e3459ef32d9a450d37c3cb412ce15b5f8808dd9e9e82
+        url: https://files.pythonhosted.org/packages/62/6f/f5426068f296d049b8e5d15be53a3373dc5e9728b0a66be5bf5d87a5d4b5/nest_server-3.1.0-py3-none-any.whl
+        sha256: e2f3ce9935e9bda353f27fdab1607d85085fc9691cabf0aaadf433b34d2c6742
   - name: electron-nest-desktop
     buildsystem: simple
     sources:
