@@ -1,5 +1,9 @@
-# Required Python packages for NEST Simulator in the cmake manifest.
+# Required Python packages for NEST Simulator in both manifests.
 # Cython is part of the SDK.
 
 numpy>=2.6
+# matplotlib imports packaging, which the SDK has but the runtime does not.
+packaging>=26.4
 matplotlib>=3.11
+# Builds the PyPI package of NEST Simulator. The cmake manifest does not need it.
+scikit-build-core>=1.2
