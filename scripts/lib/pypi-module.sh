@@ -2,8 +2,6 @@
 # shellcheck shell=bash
 
 MANIFEST="io.github.nest_desktop.nest-desktop.yaml"
-# Compiled packages that are taken as wheels, because their sdists need further build tools.
-WHEELS="contourpy,fonttools,kiwisolver,matplotlib,numpy,pillow"
 GENERATOR_COMMIT="e333a844ea4820f4752a5d7db70cf2bc96109bd5"
 GENERATOR="https://raw.githubusercontent.com/flatpak/flatpak-builder-tools/${GENERATOR_COMMIT}"
 GENERATOR+="/pip/flatpak-pip-generator.py"
