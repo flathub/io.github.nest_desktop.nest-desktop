@@ -1,0 +1,18 @@
+# Standalone pnpm binary, only needed to build NEST Desktop.
+name: pnpm
+buildsystem: simple
+build-commands:
+  - install -Dm0755 pnpm "${FLATPAK_DEST}/bin/pnpm"
+cleanup:
+  - "*"
+sources:
+  - type: archive
+    only-arches:
+      - x86_64
+    url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.31.0.tgz
+    sha256: 00ba7af7b68c4d5ad38960cfd746c41b543991542e1c3462a0fc83e0aefd926a
+  - type: archive
+    only-arches:
+      - aarch64
+    url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.31.0.tgz
+    sha256: 3e3801d54c2b399160a7c10ebdcaccc5d7ed2a4ccd97140b2546d1ed48285a73

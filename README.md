@@ -32,3 +32,40 @@ Run it in the application desktop or start it in terminal:
 ```
 flatpak run io.github.nest_desktop.nest-desktop
 ```
+
+## Build from source
+
+NEST Desktop is built with Electron from its source code. The npm dependencies are listed in
+`modules/npm-sources.json`, so that the build needs no network access.
+
+```
+flatpak install --user flathub org.freedesktop.Sdk//26.08 org.freedesktop.Platform//26.08 \
+  org.electronjs.Electron2.BaseApp//26.08 org.freedesktop.Sdk.Extension.node24//26.08
+flatpak-builder --user --install --force-clean builddir io.github.nest_desktop.nest-desktop.yaml
+```
+
+## Update to a new NEST Desktop release
+
+This regenerates `modules/npm-sources.json` from the `pnpm-lock.yaml` of the release and pins its commit in the
+manifests. Without a tag it uses the latest release. It requires `git`, `curl` and [uv](https://docs.astral.sh/uv/).
+
+```
+scripts/update-npm-sources.sh v4.3.0
+```
+
+## Update NEST Simulator and NEST Server
+
+These scripts generate `modules/python3-nest-simulator.yaml` and `modules/python3-nest-server.yaml` from PyPI, with all
+their dependencies. They use the latest release unless a version is given, and require `curl`, `flatpak` with the SDK,
+`python3` and [uv](https://docs.astral.sh/uv/).
+
+```
+scripts/update-nest-simulator.sh 3.11.0
+scripts/update-nest-server.sh 3.1.0
+```
+
+## Update with GitHub Actions
+
+The workflow `.github/workflows/update-modules.yml` runs these scripts and opens a pull request if anything changed.
+Start it by hand in the Actions tab, optionally with specific versions. It does not build the Flatpak, so build and test
+the update before merging it.
