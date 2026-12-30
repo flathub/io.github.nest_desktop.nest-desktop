@@ -14,7 +14,7 @@ on:
   pull_request:
     paths:
       - .github/workflows/update-modules.yml
-      - requirements/**
+      - modules/*.txt
       - scripts/lib/**
       - scripts/update-*.sh
 
