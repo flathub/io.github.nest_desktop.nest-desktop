@@ -54,19 +54,25 @@ This regenerates `modules/npm-sources.json` from the `pnpm-lock.yaml` of the rel
 scripts/update-npm-sources.sh v4.3.0
 ```
 
-## Update NEST Simulator and NEST Server
+## Update NEST Server
 
-These scripts generate `modules/python3-nest-simulator.yaml` and `modules/python3-nest-server.yaml` from PyPI, with all
-their dependencies. They use the latest release unless a version is given, and require `curl`, `flatpak` with the SDK,
-`python3` and [uv](https://docs.astral.sh/uv/).
+This script generates `modules/python3-nest-server.yaml` from PyPI, with all its dependencies. It uses the latest
+release unless a version is given, and requires `curl`, `flatpak` with the SDK, `python3` and
+[uv](https://docs.astral.sh/uv/).
 
 ```
-scripts/update-nest-simulator.sh 3.11.0
 scripts/update-nest-server.sh 3.1.0
 ```
 
-The cmake manifest builds NEST Simulator from its git repository. The Python packages for it are listed in
-`modules/python3-requirements_nest-simulator.txt`. After changing them, regenerate their module:
+## Update NEST Simulator
+
+Both manifests use the same modules, except for NEST Simulator itself: `io.github.nest_desktop.nest-desktop.yaml`
+installs the package from PyPI and `io.github.nest_desktop.nest-desktop-cmake.yaml` builds its git repository with
+CMake. Change its version by hand in both manifests: the version, URL and checksum of the PyPI package, and the tag
+and commit of the repository.
+
+The Python packages for NEST Simulator are listed in `modules/python3-requirements_nest-simulator.txt`. After changing
+them, or to get their latest versions, regenerate their module:
 
 ```
 scripts/update-nest-simulator-requirements.sh
