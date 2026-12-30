@@ -47,7 +47,7 @@ flatpak-builder --user --install --force-clean builddir io.github.nest_desktop.n
 ## Update to a new NEST Desktop release
 
 This regenerates `modules/npm-sources.json` from the `pnpm-lock.yaml` of the release and pins its commit in the
-manifests. It requires `git`, `curl` and [uv](https://docs.astral.sh/uv/).
+manifests. Without a tag it uses the latest release. It requires `git`, `curl` and [uv](https://docs.astral.sh/uv/).
 
 ```
 scripts/update-npm-sources.sh v4.3.0
@@ -63,3 +63,9 @@ their dependencies. They use the latest release unless a version is given, and r
 scripts/update-nest-simulator.sh 3.11.0
 scripts/update-nest-server.sh 3.1.0
 ```
+
+## Update with GitHub Actions
+
+The workflow `.github/workflows/update-modules.yml` runs these scripts and opens a pull request if anything changed.
+Start it by hand in the Actions tab, optionally with specific versions. It does not build the Flatpak, so build and test
+the update before merging it.
