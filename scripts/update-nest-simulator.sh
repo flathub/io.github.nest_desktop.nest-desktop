@@ -6,9 +6,6 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 source scripts/lib/pypi-module.sh
 
-# Compiled dependencies that are taken as wheels, because their sdists need further build tools.
-WHEELS="contourpy,fonttools,kiwisolver,matplotlib,numpy,pillow"
-
 [[ $# -le 1 ]] || die "Usage: $0 [version]"
 version="$(resolve_version nest-simulator "${1:-}")"
 # packaging: the SDK has it but the runtime does not, and matplotlib imports it.
