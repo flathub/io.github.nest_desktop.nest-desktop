@@ -1,0 +1,5 @@
+# Required Python packages for NEST Simulator in the cmake manifest.
+# Cython is part of the SDK.
+
+numpy>=2.6
+matplotlib>=3.11

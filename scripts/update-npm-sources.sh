@@ -1,5 +1,5 @@
 #!/bin/bash
-# Generate modules/npm-sources.json for a NEST Desktop release and pin its commit in the manifests.
+# Generate modules/npm-sources.json for a NEST Desktop release and pin its commit in the module.
 # Usage: scripts/update-npm-sources.sh [tag]    (e.g. v4.3.0, default: latest release)
 # Requires: git, curl, uv
 set -euo pipefail
@@ -42,9 +42,8 @@ uvx --from "${GENERATOR}" flatpak-node-generator --pnpm-store-version v11 --no-p
 mv "${workdir}/npm-sources.json" modules/npm-sources.json
 
 # Replace the commit on the line after the nest-desktop git URL.
-for manifest in io.github.nest_desktop.nest-desktop*.yaml; do
-  sed -i "\|url: https://github.com/${REPO}\$|{n;s|commit: .*|commit: ${commit}|}" "${manifest}"
-  grep -q "commit: ${commit}" "${manifest}" || { echo "Could not update ${manifest}" >&2; exit 1; }
-done
+module="modules/electron-nest-desktop.yaml"
+sed -i "\|url: https://github.com/${REPO}\$|{n;s|commit: .*|commit: ${commit}|}" "${module}"
+grep -q "commit: ${commit}" "${module}" || { echo "Could not update ${module}" >&2; exit 1; }
 
 echo "Pinned NEST Desktop ${tag} (${commit})"

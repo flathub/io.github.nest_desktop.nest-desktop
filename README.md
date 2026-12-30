@@ -46,8 +46,9 @@ flatpak-builder --user --install --force-clean builddir io.github.nest_desktop.n
 
 ## Update to a new NEST Desktop release
 
-This regenerates `modules/npm-sources.json` from the `pnpm-lock.yaml` of the release and pins its commit in the
-manifests. Without a tag it uses the latest release. It requires `git`, `curl` and [uv](https://docs.astral.sh/uv/).
+This regenerates `modules/npm-sources.json` from the `pnpm-lock.yaml` of the release and pins its commit in
+`modules/electron-nest-desktop.yaml`, which both manifests use. Without a tag it uses the latest release. It requires
+`git`, `curl` and [uv](https://docs.astral.sh/uv/).
 
 ```
 scripts/update-npm-sources.sh v4.3.0
@@ -62,6 +63,13 @@ their dependencies. They use the latest release unless a version is given, and r
 ```
 scripts/update-nest-simulator.sh 3.11.0
 scripts/update-nest-server.sh 3.1.0
+```
+
+The cmake manifest builds NEST Simulator from its git repository. The Python packages for it are listed in
+`modules/python3-requirements_nest-simulator.txt`. After changing them, regenerate their module:
+
+```
+scripts/update-nest-simulator-requirements.sh
 ```
 
 ## Update with GitHub Actions
