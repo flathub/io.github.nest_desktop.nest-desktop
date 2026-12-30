@@ -65,7 +65,7 @@ scripts/update-nest-server.sh 3.1.0
 ```
 
 The cmake manifest builds NEST Simulator from its git repository. The Python packages for it are listed in
-`requirements/requirements_nest-simulator.txt`. After changing them, regenerate their module:
+`modules/python3-requirements_nest-simulator.txt`. After changing them, regenerate their module:
 
 ```
 scripts/update-nest-simulator-requirements.sh
